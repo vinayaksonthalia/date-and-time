@@ -300,7 +300,7 @@ const defaultParser = {
 
   Z (str: string) {
     const result = exec(/^[+-][01]\d[0-5]\d/, str, 'Z');
-    result.value = (result.value / 100 | 0) * -60 - result.value % 100;
+    result.value = Math.trunc(result.value / 100) * -60 - result.value % 100;
     return result;
   },
 

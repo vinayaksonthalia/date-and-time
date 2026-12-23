@@ -1068,3 +1068,7 @@ describe('hour tokens', () => {
     expect(parse('PM', 'A')).toEqual(new Date(1970, 0, 1, 12));
   });
 });
+
+test("preserves date-and-time contract: compact-positive-offset", () => {
+  expect(parse('2024-01-01 09:00 +0545', 'YYYY-MM-DD HH:mm Z').toISOString()).toBe('2024-01-01T03:15:00.000Z');
+});
